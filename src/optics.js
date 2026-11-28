@@ -12,8 +12,8 @@ import {
 } from './geometry.js';
 import { surfacesOf } from './objects.js';
 
-export const LAMBDA_MIN = 400;
-export const LAMBDA_MAX = 680;
+const LAMBDA_MIN = 400;
+const LAMBDA_MAX = 680;
 
 const MAX_BOUNCES = 48;
 const MAX_STEPS = 4000;
@@ -24,7 +24,7 @@ const FILTER_BANDWIDTH = 48; // nm, gaussian width of colour filters
 
 // Cauchy-like dispersion, exaggerated versus real glass so the rainbow
 // fan stays clearly visible at demo scale.
-export function refractiveIndex(lambdaNm) {
+function refractiveIndex(lambdaNm) {
   const um = lambdaNm / 1000;
   return 1.44 + 0.02 / (um * um);
 }
